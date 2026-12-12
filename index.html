@@ -568,15 +568,17 @@
 
 <div class="col-md-6">
 
-<form class="card p-4" action="https://api.web3forms.com/submit" method="POST">
+<form id="form" class="card p-4" action="https://api.web3forms.com/submit" method="POST">
 
-<input placeholder="Name" class="form-control mb-3" type="text" name="access_key" value="" >
+<input type="hidden" name="access_key" value="88bb10fb-de44-4246-bd1f-5e798021f7f9">
 
-<input type="email" placeholder="Email" class="form-control mb-3">
+<input placeholder="Name" class="form-control mb-3" type="text" name="name" required>
 
-<textarea placeholder="Message" class="form-control mb-3"></textarea>
+<input type="email" name="email" placeholder="Email" class="form-control mb-3" required>
 
-<button class="btn btn-cyber w-100">Send Message</button>
+<textarea name="message" placeholder="Message" class="form-control mb-3" required></textarea>
+
+<button type="submit" class="btn btn-cyber w-100">Send Message</button>
 
 </form>
 
@@ -602,7 +604,6 @@
       e.preventDefault();
 
     const formData = new FormData(form);
-    formData.append("access_key", "88bb10fb-de44-4246-bd1f-5e798021f7f9");
 
     const originalText = submitBtn.textContent;
 
@@ -616,7 +617,7 @@
         });
         const data = await response.json();
 
-        if (response.ok) {
+        if (response.ok && data.success) {
             alert("Success! Your message has been sent.");
             form.reset();
         } else {
